@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000";
+const API_URL = "https://shopeasy-backend-l1j1.onrender.com";
 
 //Products
 export const fetchProducts = async () => {
