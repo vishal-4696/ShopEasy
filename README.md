@@ -1,11 +1,13 @@
 # 🛒 ShopEasy — Full Stack E-Commerce App
 
-A complete full stack e-commerce application built with the MERN stack (MongoDB, Express, React, Node.js) featuring user authentication, product management, and a shopping cart system.
+A full stack e-commerce application built with the MERN stack (MongoDB, Express, React, Node.js) featuring user authentication, product browsing, a shopping cart, and a checkout flow with order placement.
 
 ## 🌐 Live Demo
 
 - **Frontend:** [https://shopeasy-frontend-neon.vercel.app](https://shopeasy-frontend-neon.vercel.app)
-- **Backend API:** [https://shopeasy-backend-l1j1.onrender.com](https://shopeasy-backend-l1j1.onrender.com)
+- **Backend API:** [https://shopeasy-backend-3kyi.onrender.com](https://shopeasy-backend-3kyi.onrender.com)
+
+> The backend runs on Render's free tier, so the first request may take 30–60 seconds to wake up.
 
 ---
 
@@ -15,8 +17,23 @@ A complete full stack e-commerce application built with the MERN stack (MongoDB,
 - 🛍️ **Product Listing** — Browse all products fetched from MongoDB
 - 🛒 **Shopping Cart** — Add, remove, and update product quantities
 - 💰 **Price Calculation** — Real-time total price updates
+- 💳 **Checkout Page** — Enter shipping details, review order summary, and place an order
+- 📦 **Order Placement** — Orders saved to MongoDB and linked to the logged-in user
+- 🧹 **Cart Clearing** — Cart is emptied automatically after a successful order
 - 📱 **Responsive Design** — Works on mobile, tablet, and desktop
-- 🔒 **Protected Routes** — Cart accessible only to logged-in users
+- 🔒 **Protected Routes** — Cart and checkout accessible only to logged-in users
+
+---
+
+## 🛠️ What I Built
+
+- Designed and built the full MERN application from scratch, frontend to deployment
+- Implemented JWT authentication with bcrypt password hashing and protected API routes
+- Built REST APIs for users, products, cart, and orders using Express and Mongoose
+- Managed global auth state on the frontend with Context API
+- Added a checkout page with shipping form, order summary, and order creation
+- Styled the UI with Tailwind CSS, fully responsive
+- Deployed the frontend on Vercel, backend on Render, database on MongoDB Atlas
 
 ---
 
@@ -54,43 +71,47 @@ A complete full stack e-commerce application built with the MERN stack (MongoDB,
 ## 📁 Project Structure
 
 ```
-shopeasy/
-├── frontend/                  # React App
+ShopEasy/
+├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Navbar.jsx     # Navigation bar
-│   │   │   └── ProductCard.jsx # Product card component
+│   │   │   ├── Navbar.jsx
+│   │   │   └── ProductCard.jsx
 │   │   ├── pages/
-│   │   │   ├── Home.jsx       # Product listing page
-│   │   │   ├── Login.jsx      # Login page
-│   │   │   ├── Register.jsx   # Register page
-│   │   │   └── Cart.jsx       # Shopping cart page
+│   │   │   ├── Home.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Cart.jsx
+│   │   │   └── Checkout.jsx      # Shipping + order summary
 │   │   ├── context/
-│   │   │   └── AuthContext.jsx # Global auth state
+│   │   │   └── AuthContext.jsx
 │   │   ├── utils/
-│   │   │   └── api.js         # API helper functions
-│   │   ├── App.jsx            # Routes configuration
-│   │   └── main.jsx           # Entry point
+│   │   │   └── api.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
 │   └── package.json
 │
-└── backend/                   # Node.js + Express API
+└── backend/
     ├── config/
-    │   └── db.js              # MongoDB connection
+    │   └── db.js
     ├── controllers/
-    │   ├── userController.js  # Auth logic
-    │   ├── productController.js # Product CRUD
-    │   └── cartController.js  # Cart logic
+    │   ├── userController.js
+    │   ├── productController.js
+    │   ├── cartController.js
+    │   └── orderController.js    # Order creation
     ├── middleware/
-    │   └── authMiddleware.js  # JWT verification
+    │   └── authMiddleware.js
     ├── models/
-    │   ├── User.js            # User schema
-    │   ├── Product.js         # Product schema
-    │   └── Cart.js            # Cart schema
+    │   ├── User.js
+    │   ├── Product.js
+    │   ├── Cart.js
+    │   └── Order.js              # Order schema
     ├── routes/
-    │   ├── userRoutes.js      # Auth routes
-    │   ├── productRoutes.js   # Product routes
-    │   └── cartRoutes.js      # Cart routes
-    ├── server.js              # Entry point
+    │   ├── userRoutes.js
+    │   ├── productRoutes.js
+    │   ├── cartRoutes.js
+    │   └── orderRoutes.js
+    ├── server.js
     └── package.json
 ```
 
@@ -122,6 +143,12 @@ shopeasy/
 | PUT | /api/cart/:productId | Update quantity | ✅ |
 | DELETE | /api/cart/:productId | Remove item | ✅ |
 
+### Order Routes
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| POST | /api/orders | Place order from cart | ✅ |
+| GET | /api/orders | Get user's orders | ✅ |
+
 ---
 
 ## 🚀 Getting Started Locally
@@ -133,8 +160,8 @@ shopeasy/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/shopeasy.git
-cd shopeasy
+git clone https://github.com/vishal-4696/ShopEasy.git
+cd ShopEasy
 ```
 
 ### 2. Setup Backend
@@ -143,14 +170,13 @@ cd backend
 npm install
 ```
 
-Create `.env` file in backend folder:
+Create `.env` in the backend folder:
 ```
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
 JWT_SECRET=your_jwt_secret_key
 ```
 
-Run backend:
 ```bash
 npm run dev
 ```
@@ -166,7 +192,6 @@ Update `src/utils/api.js`:
 const API_URL = 'http://localhost:5000'
 ```
 
-Run frontend:
 ```bash
 npm run dev
 ```
@@ -175,6 +200,8 @@ npm run dev
 ```
 http://localhost:5173
 ```
+
+---
 
 ## 🔐 Environment Variables
 
@@ -187,9 +214,17 @@ JWT_SECRET=your_secret_key
 
 ---
 
+## 🔮 Future Improvements
+
+- Payment gateway integration (Razorpay/Stripe)
+- Order history page
+- Admin dashboard for products and orders
+- Product search and filters
+
+---
+
 ## 👨‍💻 Author
 
 **Vishal**
 - GitHub: [vishal-4696](https://github.com/vishal-4696)
-
----
+- LinkedIn: [vishal-d6476](https://linkedin.com/in/vishal-d6476)
