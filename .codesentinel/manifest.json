@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "createdAt": "2026-11-29T13:46:20.027Z",
+  "updatedAt": "2026-11-29T13:46:20.028Z",
+  "projectName": "shopeasy",
+  "isActive": true,
+  "currentStep": "planning",
+  "installedComponents": [],
+  "generatedFiles": [],
+  "chatHistory": [],
+  "apiUsage": {
+    "totalTokens": 0,
+    "totalCalls": 0,
+    "estimatedCost": 0
+  },
+  "buildSteps": {
+    "scaffold": false,
+    "uiLibrary": false,
+    "theme": false,
+    "components": false,
+    "pages": false,
+    "navigation": false
+  }
+}
